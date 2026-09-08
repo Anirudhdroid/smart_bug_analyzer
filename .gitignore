@@ -29,3 +29,7 @@ Thumbs.db
 frontend/.vite/
 frontend/.eslintcache
 *.log
+
+# --- generated vector store ---
+backend/vector_store.npz
+backend/meta_store.json

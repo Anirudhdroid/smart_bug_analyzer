@@ -15,6 +15,7 @@ missing: extract_text_from_image() returns None, the upload still succeeds,
 and the frontend simply doesn't show a "text found" prompt for that image.
 """
 import io
+import os
 from typing import Optional
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg"}
@@ -29,6 +30,12 @@ def _check_tesseract_available() -> bool:
         _tesseract_checked = True
         try:
             import pytesseract
+
+            tesseract_path = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
+            if os.path.exists(tesseract_path):
+                pytesseract.pytesseract.tesseract_cmd = tesseract_path
+
             pytesseract.get_tesseract_version()
             _tesseract_available = True
         except Exception:

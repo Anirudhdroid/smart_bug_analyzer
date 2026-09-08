@@ -12,7 +12,7 @@ os.environ["REQUESTS_CA_BUNDLE"] = ""
 ssl._create_default_https_context = ssl._create_unverified_context
 
 try:
-    import urllib3
+    import urllib3 
     urllib3.disable_warnings()
 except ImportError:
     pass
@@ -80,7 +80,13 @@ class SentenceTransformerEmbedder:
 
         # Deterministic fallback embedding generation if sentence-transformers model is offline
         from sklearn.feature_extraction.text import HashingVectorizer
-        vectorizer = HashingVectorizer(n_features=EXPECTED_DIM, alternate_sign=False, norm='l2')
+        vectorizer = HashingVectorizer(
+    n_features=EXPECTED_DIM,
+    alternate_sign=False,
+    norm='l2',
+    analyzer='char_wb',
+    ngram_range=(3, 5),
+)
         matrix = vectorizer.transform(texts)
         return matrix.toarray().astype(np.float32)
 

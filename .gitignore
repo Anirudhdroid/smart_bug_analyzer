@@ -33,3 +33,5 @@ frontend/.eslintcache
 # --- generated vector store ---
 backend/vector_store.npz
 backend/meta_store.json
+# --- local Python virtual environment ---
+.venv312/
